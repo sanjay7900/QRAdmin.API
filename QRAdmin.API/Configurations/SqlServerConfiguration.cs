@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using QRAdmin.Core.Constents.AppSetting;
+using QRAdmin.Data.Contexts;
 using QRAdmin.Data.DbContexts;
 
 namespace QRAdmin.API.Configurations
@@ -9,7 +10,7 @@ namespace QRAdmin.API.Configurations
         public static IServiceCollection AddSqlServerConfiguration(this IServiceCollection services, IConfiguration configuration)
         {
             var connectionString = configuration.GetConnectionString(AppSettingConstent.ConnectionString);
-            services.AddDbContext<QRDBContext>(options =>
+            services.AddDbContext<QRDbContext>(options =>
                 options.UseSqlServer(connectionString));
 
             return services;

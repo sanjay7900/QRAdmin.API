@@ -1,3 +1,7 @@
+using QRAdmin.Business.TestService;
+using QRAdmin.Data.DbContexts;
+using QRAdmin.Data.Repository;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -6,7 +10,9 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddScoped<DapperContext>();
+builder.Services.AddScoped<test>();
+builder.Services.AddScoped<ITestService, TestService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

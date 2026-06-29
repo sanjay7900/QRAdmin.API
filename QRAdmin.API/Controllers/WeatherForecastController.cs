@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using QRAdmin.Business.TestService;
 
 namespace QRAdmin.API.Controllers
 {
@@ -12,10 +13,12 @@ namespace QRAdmin.API.Controllers
         };
 
         private readonly ILogger<WeatherForecastController> _logger;
+        private readonly ITestService _test;
 
-        public WeatherForecastController(ILogger<WeatherForecastController> logger)
+        public WeatherForecastController(ILogger<WeatherForecastController> logger,ITestService testService)
         {
             _logger = logger;
+            _test=testService;  
         }
 
         [HttpGet(Name = "GetWeatherForecast")]
@@ -29,5 +32,13 @@ namespace QRAdmin.API.Controllers
             })
             .ToArray();
         }
+
+        [HttpGet]
+        [Route("sanjay")]
+        public async Task<IActionResult> GetDataAsync([FromServices] QRAdmin.Data.Repository.test testService)
+        {
+            var data = await _test.GetDataAsync();
+            return Ok(data);
+        }   
     }
 }

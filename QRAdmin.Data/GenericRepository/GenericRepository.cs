@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using QRAdmin.Data.Contexts;
 using QRAdmin.Data.DbContexts;
 using System;
 using System.Collections.Generic;
@@ -10,9 +11,9 @@ namespace QRAdmin.Data.GenericRepository
 {
     internal class GenericRepository<T> : IGenericRepository<T> where T : class 
     {
-        private QRDBContext _QRDBContext;
+        private QRDbContext _QRDBContext;
         private readonly DbSet<T> _dbSet;   
-        public GenericRepository(QRDBContext qRDBContext)
+        public GenericRepository(QRDbContext qRDBContext)
         {
             _QRDBContext = qRDBContext;
             _dbSet = _QRDBContext.Set<T>(); 
