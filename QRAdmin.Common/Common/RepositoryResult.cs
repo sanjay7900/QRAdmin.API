@@ -7,13 +7,13 @@ using System.Data;
 
 using Dapper;
 
-namespace QRAdmin.Common.Common
+namespace QR.Common.Common
 {
-    public class RepositoryResult<T> : ProcedureStatus
+    public class RepositoryResult<T> : ResultStatus
     {
         public T? Data { get; set; }
 
-        public static RepositoryResult<T> Result(ProcedureStatus procedureStatus, T Data)
+        public static RepositoryResult<T> Result(ResultStatus procedureStatus, T Data)
         {
             return new RepositoryResult<T>
             {

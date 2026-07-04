@@ -1,0 +1,6 @@
+@QRCustomer.API_HostAddress = http://localhost:5095
+
+GET {{QRCustomer.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using QRAdmin.Data.Entities;
+using QR.Data.Entities;
 
-namespace QRAdmin.Data.Contexts;
+namespace QR.Data.Contexts;
 
 public partial class QRDbContext : DbContext
 {

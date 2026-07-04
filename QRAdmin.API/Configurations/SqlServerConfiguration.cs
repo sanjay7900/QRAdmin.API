@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using QRAdmin.Core.Constents.AppSetting;
-using QRAdmin.Data.Contexts;
-using QRAdmin.Data.DbContexts;
+using QR.Core.Constents.AppSetting;
+using QR.Data.Contexts;
+using QR.Data.DbContexts;
 
 namespace QRAdmin.API.Configurations
 {

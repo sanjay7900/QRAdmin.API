@@ -1,4 +1,4 @@
-﻿namespace QRAdmin.Data
+﻿namespace QR.Data
 {
     public class Class1
     {

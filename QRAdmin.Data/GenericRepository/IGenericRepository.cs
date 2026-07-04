@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QRAdmin.Data.GenericRepository
+namespace QR.Data.GenericRepository
 {
     internal interface IGenericRepository<T> 
     {

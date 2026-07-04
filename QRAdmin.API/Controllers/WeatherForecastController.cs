@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using QRAdmin.Business.TestService;
+using QR.Business.TestService;
 
 namespace QRAdmin.API.Controllers
 {
@@ -35,7 +35,7 @@ namespace QRAdmin.API.Controllers
 
         [HttpGet]
         [Route("sanjay")]
-        public async Task<IActionResult> GetDataAsync([FromServices] QRAdmin.Data.Repository.test testService)
+        public async Task<IActionResult> GetDataAsync([FromServices] QR.Data.Repository.test testService)
         {
             var data = await _test.GetDataAsync();
             return Ok(data);

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace QRAdmin.Data.Entities;
+namespace QR.Data.Entities;
 
 public partial class TblUser
 {

@@ -1,13 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using QRAdmin.Data.Contexts;
-using QRAdmin.Data.DbContexts;
+using QR.Data.Contexts;
+using QR.Data.DbContexts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QRAdmin.Data.GenericRepository
+namespace QR.Data.GenericRepository
 {
     internal class GenericRepository<T> : IGenericRepository<T> where T : class 
     {

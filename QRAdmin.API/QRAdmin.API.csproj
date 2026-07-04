@@ -11,14 +11,18 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QRAdmin.Business\QRAdmin.Business.csproj" />
-    <ProjectReference Include="..\QRAdmin.Common\QRAdmin.Common.csproj" />
-    <ProjectReference Include="..\QRAdmin.Core\QRAdmin.Core.csproj" />
+    <ProjectReference Include="..\QRAdmin.Business\QR.Business.csproj" />
+    <ProjectReference Include="..\QRAdmin.Common\QR.Common.csproj" />
+    <ProjectReference Include="..\QRAdmin.Core\QR.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Configurations\dd\" />
+    <Folder Include="Controllers\V2\" />
     <Folder Include="Filters\" />
+    <Folder Include="Infrastructure\Extentions\" />
+    <Folder Include="Infrastructure\Middlewares\" />
+    <Folder Include="HttpHandler\" />
   </ItemGroup>
 
 </Project>

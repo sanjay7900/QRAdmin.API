@@ -7,9 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QRAdmin.Common\QRAdmin.Common.csproj" />
-    <ProjectReference Include="..\QRAdmin.Core\QRAdmin.Core.csproj" />
-    <ProjectReference Include="..\QRAdmin.Data\QRAdmin.Data.csproj" />
+    <ProjectReference Include="..\QRAdmin.Common\QR.Common.csproj" />
+    <ProjectReference Include="..\QRAdmin.Core\QR.Core.csproj" />
+    <ProjectReference Include="..\QRAdmin.Data\QR.Data.csproj" />
   </ItemGroup>
 
 </Project>

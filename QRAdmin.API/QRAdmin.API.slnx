@@ -1,7 +1,8 @@
 <Solution>
-  <Project Path="../QRAdmin.Business/QRAdmin.Business.csproj" />
-  <Project Path="../QRAdmin.Common/QRAdmin.Common.csproj" />
-  <Project Path="../QRAdmin.Core/QRAdmin.Core.csproj" />
-  <Project Path="../QRAdmin.Data/QRAdmin.Data.csproj" />
+  <Project Path="../QRAdmin.Business/QR.Business.csproj" />
+  <Project Path="../QRAdmin.Common/QR.Common.csproj" />
+  <Project Path="../QRAdmin.Core/QR.Core.csproj" />
+  <Project Path="../QRAdmin.Data/QR.Data.csproj" />
+  <Project Path="../QRCustomer.API/QRCustomer.API.csproj" Id="e91a417c-fe79-4fde-9fcf-82cdbe6ab1ad" />
   <Project Path="QRAdmin.API.csproj" />
 </Solution>

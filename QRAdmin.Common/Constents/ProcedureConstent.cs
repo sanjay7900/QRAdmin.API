@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QRAdmin.Common.Constents
+namespace QR.Common.Constents
 {
     public class ProcedureConstent
     {
-        public const string GetUser = "GetUser";    
+        public const string GetUser = "sanjay";    
     }
 }

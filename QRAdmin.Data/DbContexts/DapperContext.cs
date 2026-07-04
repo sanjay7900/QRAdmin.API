@@ -1,8 +1,8 @@
 ﻿using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using QRAdmin.Common.Common;
-using QRAdmin.Common.Constents;
+using QR.Common.Common;
+using QR.Common.Constents;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QRAdmin.Data.DbContexts
+namespace QR.Data.DbContexts
 {
     public class DapperContext
     {
@@ -96,10 +96,10 @@ namespace QRAdmin.Data.DbContexts
             }
 
 
-            public ProcedureStatus GetProcedureStatus(
+            public ResultStatus GetProcedureStatus(
                                 DynamicParameters parameters)
             {
-                return new ProcedureStatus
+                return new ResultStatus
                 {
                     StatusCode = parameters.Get<int>("@StatusCode"),
                     Message = parameters.Get<string>("@Message"),
@@ -107,7 +107,7 @@ namespace QRAdmin.Data.DbContexts
                 };
             }
 
-        public OutT ReadOutput<OutT>(DynamicParameters parameters)where OutT : ProcedureStatus, new()
+        public OutT ReadOutput<OutT>(DynamicParameters parameters)where OutT : ResultStatus, new()
         {
             var output = new OutT();
             
@@ -122,9 +122,9 @@ namespace QRAdmin.Data.DbContexts
             // Read additional output parameters
             foreach (var prop in typeof(OutT).GetProperties())
             {
-                if (prop.Name == nameof(ProcedureStatus.StatusCode) ||
-                    prop.Name == nameof(ProcedureStatus.Message) ||
-                    prop.Name == nameof(ProcedureStatus.IsSuccess))
+                if (prop.Name == nameof(ResultStatus.StatusCode) ||
+                    prop.Name == nameof(ResultStatus.Message) ||
+                    prop.Name == nameof(ResultStatus.IsSuccess))
                 {
                     continue;
                 }

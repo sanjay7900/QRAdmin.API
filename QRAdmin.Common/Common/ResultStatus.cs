@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QRAdmin.Common.Common
+namespace QR.Common.Common
 {
-    public class ProcedureStatus
+    public class ResultStatus
     {
         public int StatusCode { get; set; }
 

@@ -1,5 +1,5 @@
 ﻿using Dapper;
-using QRAdmin.Data.DbContexts;
+using QR.Data.DbContexts;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QRAdmin.Data.Repository
+namespace QR.Data.Repository
 {
     public class test
     {

@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QRAdmin.Core\QRAdmin.Core.csproj" />
+    <ProjectReference Include="..\QRAdmin.Core\QR.Core.csproj" />
   </ItemGroup>
 
 </Project>
