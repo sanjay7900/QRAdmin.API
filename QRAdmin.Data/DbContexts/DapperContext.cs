@@ -36,46 +36,22 @@ namespace QRAdmin.Data.DbContexts
         }
 
 
-        /// <summary>
-        /// Add all properties of an object as input parameters.
-        /// </summary>
-        public void AddCommandOutputParameter<T>(
-                DynamicParameters inputParam,
-                object model) where T : class
-            {
-                if (model == null)
-                    return;
-
-            AddCommandOutputParameter(inputParam);
-            PropertyInfo[] properties = typeof(T).GetProperties();
-
-                foreach (var property in properties)
-                {
-                    var value = property.GetValue(model);
-
-                    inputParam.Add(
-                        property.Name,
-                        value,
-                        direction: ParameterDirection.Output);
-                }
-            }
-
+       
             /// <summary>
             /// Add output parameters from dictionary.
             /// Key = Parameter Name
             /// Value = DbType
             /// </summary>
-            public void AddCommandOutputParameter(
-                DynamicParameters inputParam,
-                IDictionary<string, DbType> extraOutputParam)
+            public void AddCommandOutputParameter(object model,  IDictionary<string, DbType> extraOutputParam)
             {
                 if (extraOutputParam == null)
-                    return;
-                AddCommandOutputParameter(inputParam);
+                    throw new ArgumentNullException(nameof(extraOutputParam));  
+
+                var modelparam= AddCommandOutputParameter(model);
 
                 foreach (var param in extraOutputParam)
                 {
-                    inputParam.Add(
+                modelparam.Add(
                         param.Key,
                         dbType: param.Value,
                         direction: ParameterDirection.Output);
@@ -85,24 +61,38 @@ namespace QRAdmin.Data.DbContexts
             /// <summary>
             /// Example method for adding common output parameters.
             /// </summary>
-            public void AddCommandOutputParameter(
-                DynamicParameters dynamicParameter)
+            public DynamicParameters AddCommandOutputParameter(
+                object model=null)
             {
-                dynamicParameter.Add(
-                    "@StatusCode",
-                    dbType: DbType.Int32,
-                    direction: ParameterDirection.Output);
 
-                dynamicParameter.Add(
-                    "@Message",
-                    dbType: DbType.String,
-                    size: 500,
-                    direction: ParameterDirection.Output);
+                    DynamicParameters parameters;
 
-                dynamicParameter.Add(
-                    "@IsSuccess",
-                    dbType: DbType.Boolean,
-                    direction: ParameterDirection.Output);
+                    if (model is DynamicParameters dynamicParameters)
+                    {
+                        parameters = dynamicParameters;
+                    }
+                    else
+                    {
+                        parameters = new DynamicParameters(model);
+                    }
+
+                    parameters.Add(
+                            "@StatusCode",
+                            dbType: DbType.Int32,
+                            direction: ParameterDirection.Output);
+
+                    parameters.Add(
+                            "@Message",
+                            dbType: DbType.String,
+                            size: 500,
+                            direction: ParameterDirection.Output);
+
+                        parameters.Add(
+                            "@IsSuccess",
+                            dbType: DbType.Boolean,
+                            direction: ParameterDirection.Output);
+
+                         return parameters;    
             }
 
 
@@ -117,9 +107,10 @@ namespace QRAdmin.Data.DbContexts
                 };
             }
 
-        public T ReadOutput<T>(DynamicParameters parameters)where T : ProcedureStatus, new()
+        public OutT ReadOutput<OutT>(DynamicParameters parameters)where OutT : ProcedureStatus, new()
         {
-            var output = new T();
+            var output = new OutT();
+            
 
             // Read default/common output parameters
            var defaulparam= GetProcedureStatus(parameters);
@@ -129,7 +120,7 @@ namespace QRAdmin.Data.DbContexts
             output.IsSuccess = defaulparam.IsSuccess;
 
             // Read additional output parameters
-            foreach (var prop in typeof(T).GetProperties())
+            foreach (var prop in typeof(OutT).GetProperties())
             {
                 if (prop.Name == nameof(ProcedureStatus.StatusCode) ||
                     prop.Name == nameof(ProcedureStatus.Message) ||

@@ -13,7 +13,7 @@ namespace QRAdmin.Common.Common
     {
         public T? Data { get; set; }
 
-        public static RepositoryResult<T> Success(ProcedureStatus procedureStatus, T Data)
+        public static RepositoryResult<T> Result(ProcedureStatus procedureStatus, T Data)
         {
             return new RepositoryResult<T>
             {
@@ -39,5 +39,10 @@ namespace QRAdmin.Common.Common
 
 
         }
+
+
+       
+
+       
     }
 }
