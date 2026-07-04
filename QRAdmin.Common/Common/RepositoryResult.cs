@@ -27,19 +27,7 @@ namespace QRAdmin.Common.Common
 
         }
 
-        public static RepositoryResult<T> Failure(ProcedureStatus procedureStatus)
-        {
-            return new RepositoryResult<T>
-            {
-                StatusCode = procedureStatus.StatusCode,
-                Message = procedureStatus.Message,
-                IsSuccess = procedureStatus.IsSuccess,
-
-            };
-
-
-        }
-
+        
 
        
 
